@@ -24,6 +24,30 @@
           "value": "对这个宽度固定的单缺陷条带，递推式由最初八项确定此后所有项。"
         }
       },
+      "review": {
+        "boundary_cases": "Row count nine is the earliest instance with eight positive predecessors. Fin 6 bounds the edge pairs, recursion stops with the last row, and unused colours are permitted.",
+        "correspondence": {
+          "conclusion": "All eight coefficients, signs and indices agree with OEIS FORMULA. The Lean target is the universal integer equality with row count shifted by nine.",
+          "correspondence": "Both decoded language versions and the returned publication content match the frozen English manuscript mathematically. The Lean count is the exact finite cardinality and the shift t+9 covers precisely the registered range.",
+          "definitions": "The finite array domain, two edge pair sets, consecutive-row counting, monochromatic defect and row-major earlier-colour predicate match the original definition.",
+          "hypotheses": "Width is exactly seven, colours range over zero through two with optional occurrence, and the only bonds are the displayed horizontal and antidiagonal edges. Exactly one defect is required.",
+          "reviewer": "site-review-JjACZyofHXZTIgcCf36CTkXjTiT7ZHCvM__H9w7fgug",
+          "scope": "This review covers A229585. The related A229586 table, all-width recurrence, minimality, transfer characteristic polynomial, and other directions in the archive lines 172 and 183–185 are distinct research scopes.",
+          "source_statement": "OEIS A229585 NAME and FORMULA at archived source.html lines 131 and 241, OFFSET at line 184, and the fixed archive lines 24–30 register the width-seven recurrence from row count nine."
+        },
+        "dependencies": "The frozen Target imports Mathlib and defines its literal count directly. The solution imports the fixed HardinA229585Strip module and invokes its result. Target elaboration and proof verification are assigned to the service and repository CI.",
+        "domains": "The row index is natural, cells use Fin n × Fin 7, and colours are Fin 3. Every recurrence argument is positive and the numerical equality is over integers.",
+        "evidence": {
+          "audit_sha256": "be487e68d7fc14635cd525f7757bcc561bfc79704db0044f749f61c9cd6addce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f64a341b628145c8bf594ed01a9509f4db8f4d51c24b4df32de28ff07a8e4823"
+        },
+        "nonvacuity": "All natural shift parameters including zero are quantified without any premise. Each count is a well-defined finite cardinality, and the source provides actual initial values.",
+        "preparer": "site-publication-24eaaa5656f3112dffef9dbd4b1aa723ede51375",
+        "reviewer": "site-review-JjACZyofHXZTIgcCf36CTkXjTiT7ZHCvM__H9w7fgug",
+        "source_sha256": "6ba97346036895c7ff870a8c710f70d7add24034437112e4b3d709ae58492966",
+        "target_digest": "f3f3ab2de82b994637a93b49c3ad0fed960b9bc602219217a5826bbebc19a633"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "24eaaa5656f3112dffef9dbd4b1aa723ede51375",
         "sha256": "6ba97346036895c7ff870a8c710f70d7add24034437112e4b3d709ae58492966"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f3f3ab2de82b994637a93b49c3ad0fed960b9bc602219217a5826bbebc19a633"
     }
   }
