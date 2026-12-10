@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-123400-436E-hardin-a229585-width-seven-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, colour the cells of an $n\\times 7$ array with colours $0,1,2$. Use zero-based indices $(i,j)$ for the cells. Join $(i,j)$ to $(i,j+1)$ and $(i,j+1)$ to $(i+1,j)$ whenever both cells are in the array. A bond is a defect if its two cells have the same colour.\n\nRead the cells row by row from top to bottom and left to right within each row. A colour may occur only after every smaller colour has already occurred. Let $a_n$ count the arrays satisfying this rule and having exactly one defect.\n\nDoes the following integer identity hold for every $n\\ge 9$?\n\n$$\n\\begin{aligned}\na_n={}&84a_{n-1}-2466a_{n-2}+31428a_{n-3}-206469a_{n-4}\\\\\n     &+750384a_{n-5}-1513404a_{n-6}+1574640a_{n-7}-656100a_{n-8}.\n\\end{aligned}\n$$",
+          "title": "Hardin’s OEIS A229585 recurrence for width-seven three-colour arrays with one defect",
+          "value": "The recurrence gives every later term from the first eight counts for this fixed-width one-defect strip."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，用颜色 $0,1,2$ 给一个 $n\\times 7$ 数组的格子着色。格子 $(i,j)$ 的行列下标都从零开始。只要两个格子都在数组内，就连接 $(i,j)$ 与 $(i,j+1)$，并连接 $(i,j+1)$ 与 $(i+1,j)$。两端格子同色的连边称为缺陷。\n\n从上到下逐行读取格子，每行从左到右。某种颜色出现之前，每种编号更小的颜色都必须已经出现。记 $a_n$ 为满足此规则且恰有一个缺陷的数组数。\n\n对每个 $n\\ge 9$，下列整数等式是否成立？\n\n$$\n\\begin{aligned}\na_n={}&84a_{n-1}-2466a_{n-2}+31428a_{n-3}-206469a_{n-4}\\\\\n     &+750384a_{n-5}-1513404a_{n-6}+1574640a_{n-7}-656100a_{n-8}.\n\\end{aligned}\n$$",
+          "title": "Hardin 的 OEIS A229585 宽七三色单缺陷数组递推",
+          "value": "对这个宽度固定的单缺陷条带，递推式由最初八项确定此后所有项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229585, FORMULA, the line beginning “Empirical: a(n) = 84*a(n-1)”. The heading gives the array definition and OFFSET is 1,1. The registered n ≥ 9 range is in TrureTuring issue #30580 and the fixed archive’s Problem section.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin’s OEIS entry records the recurrence as empirical. TrureTuring contributors proved it for every row count at least nine in HardinA229585Strip.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "24eaaa5656f3112dffef9dbd4b1aa723ede51375",
+        "sha256": "6ba97346036895c7ff870a8c710f70d7add24034437112e4b3d709ae58492966"
+      },
+      "state": "preparing",
+      "target_digest": "f3f3ab2de82b994637a93b49c3ad0fed960b9bc602219217a5826bbebc19a633"
+    }
+  }
 }
