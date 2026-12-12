@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The column range is zero through six and the row range is zero through n−1. The auxiliary count at zero rows is unused.",
+      "clause": "array-domain",
+      "conclusion": "Each array of the specified shape and colour alphabet is represented exactly once in the finite universe before the two filters.",
+      "definitions": "Fin n, Fin 7 and Fin 3 give zero-based row and column indices and the ordered available alphabet 0, 1, 2.",
+      "dependencies": "Mathlib supplies Fin, finite enumeration of functions, and Finset.card. No external counting theorem is assumed in the target.",
+      "hypotheses": "The source takes positive n and exactly seven columns. The recurrence arguments t+1 through t+9 are all positive for t natural.",
+      "nonvacuity": "Finite function spaces exist at each positive row count, so the array domain and exact finite filter are well defined.",
+      "quantifiers": "For each natural row count the finite filter enumerates every function on Fin n × Fin 7. The recurrence uses only positive row counts.",
+      "scope_and_credit": "OEIS A229585 NAME at source.html line 131 specifies the width-seven shape and 0..2 alphabet. The fixed archive lines 32–47 give the finite domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last column has no further column successor, and the final row has no next row. No wraparound, vertical or opposite-diagonal bonds are added.",
+      "clause": "bond-geometry",
+      "conclusion": "The pair sets encode same-row horizontal bonds and upper-right to lower-left antidiagonal bonds with the stated orientation.",
+      "definitions": "Horizontal pairs are (j.castSucc, j.succ). Antidiagonal pairs are (j.succ, j.castSucc), interpreted from one row to the next.",
+      "dependencies": "Fin.castSucc, Fin.succ and Finset.image encode the pairs. The row-list recursion supplies consecutive-row adjacency.",
+      "hypotheses": "Both cells must exist. Fin 6 supplies precisely the six possible adjacent column pairs within width seven, and row recursion enforces the row bound.",
+      "nonvacuity": "A one-row array has six horizontal bonds and no antidiagonal bonds. For at least two rows both enumerated families occur.",
+      "quantifiers": "For each j in Fin 6 the horizontal and antidiagonal pair sets each contain the corresponding ordered adjacent-column pair.",
+      "scope_and_credit": "OEIS NAME names horizontal and antidiagonal connections. The fixed archive lines 32–37 specify the endpoint coordinates and excluded boundaries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty row list contributes zero, and a singleton row contributes only its horizontal count. Each consecutive row pair is traversed once.",
+      "clause": "defect-rule",
+      "conclusion": "The natural sum measures exactly the number of equal-colour bonds, each horizontal or antidiagonal bond counted once.",
+      "definitions": "BondDefects filters E by r e.1 = t e.2. Defects adds the first-row horizontal count to the recursive next-row horizontal and crossing counts.",
+      "dependencies": "Finset.filter and cardinality count each edge in its finite set. Recursion on the row tail gives the full finite defect sum.",
+      "hypotheses": "Each monochromatic bond contributes one, and different-colour endpoints contribute zero. Only the two specified pair sets are passed to the count.",
+      "nonvacuity": "Equality of finite colour values is decidable for every array. Both equal and unequal endpoints are possible within the available alphabet.",
+      "quantifiers": "For each row pair each edge e in the relevant finite pair set contributes exactly once if its endpoint colours agree.",
+      "scope_and_credit": "Fixed archive lines 33–37 and 44–45 define the OEIS word mistake as an equal-colour bond and identify both edge families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first cell of a positive-size array must be colour zero. A zero-coloured cell has no smaller colour. Colour two can be absent.",
+      "clause": "normalization",
+      "conclusion": "This is precisely the source row-major increasing order of colour introduction for the finite array.",
+      "definitions": "CellOrder lifts the order along finProdFinEquiv, with row-major rank 7i+j. Normal is the universal earlier-occurrence predicate.",
+      "dependencies": "Mathlib supplies finProdFinEquiv and the lifted linear order. The decidable instance reduces the comparison to the finite linear ranks.",
+      "hypotheses": "Every counted array satisfies this order condition. Smaller colours must have occurred before a larger used colour, and unused larger colours are permitted.",
+      "nonvacuity": "The normalized row 0,0,1,0,1,0,1 satisfies the rule and has exactly one horizontal monochromatic bond.",
+      "quantifiers": "For every cell i and every colour b less than A i there exists a strictly earlier cell j with colour b.",
+      "scope_and_credit": "OEIS NAME gives row-major 0..2 introduction. The fixed archive line 46 defines earlier occurrences, rank and optional colours.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the row list contains one row of width seven, and the count selects exactly one of the six horizontal bonds as a defect.",
+      "clause": "exact-count",
+      "conclusion": "The resulting cardinality is the literal normalized array count a_n with exactly one monochromatic bond.",
+      "definitions": "hardinA229585Count n is the cardinality of the filtered finite universe of functions on Fin n × Fin 7 with values in Fin 3.",
+      "dependencies": "List.ofFn enumerates rows in order. The finite equality and normalization predicates are decidable, allowing Finset.filter.",
+      "hypotheses": "Membership requires the natural number of defects to equal one and hardinA229585Normal A to hold simultaneously.",
+      "nonvacuity": "The source lists positive initial counts beginning with 96, and the finite filter remains defined for every row count used by the recurrence.",
+      "quantifiers": "For every n the same array A is checked by both the defect predicate and the normalization predicate before cardinality is taken.",
+      "scope_and_credit": "OEIS NAME and archive lines 43–46 give the literal count. The fixed upstream declaration a at lines 56–59 uses the corresponding same filter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 6 bounds the column pairs, and the row-list recursion stops at the final row. A normalized array may use just colours zero and one.",
+      "clause": "width-and-edges",
+      "conclusion": "The definitions preserve all stated geometric and colour conditions for the fixed-width one-defect counting sequence.",
+      "definitions": "Fin 7 fixes the width. Finset.image gives the two bond sets, the row recursion sums them, and Normal imposes ordered colour introduction.",
+      "dependencies": "Finset.image, finite cardinality, the recursion on List rows, and finite earlier-cell quantification supply these conditions.",
+      "hypotheses": "No extra bond family or periodic boundary enters the defect sum. The colour domain allows an array that uses fewer than three colours.",
+      "nonvacuity": "The allowed two-colour normalized row 0,0,1,0,1,0,1 has one equal-colour horizontal bond and satisfies the optional-colour convention.",
+      "quantifiers": "Width and column-pair sets are constant for all row counts. Normal checks every smaller colour of each actually used colour.",
+      "scope_and_credit": "The fixed archive lines 32–47 explicitly define the boundaries, count once convention and optional colour occurrence for A229585.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first instance t=0 compares row count nine with predecessors eight through one. The next instance t=1 is row count ten.",
+      "clause": "recurrence",
+      "conclusion": "Eight signed coefficients in lags one to eight are +84, −2466, +31428, −206469, +750384, −1513404, +1574640, −656100. The proposition is the positive equality.",
+      "definitions": "The left count is evaluated at t+9 and coerced to ℤ. The right uses the same count at t+8 through t+1.",
+      "dependencies": "The ℤ coercion on the left selects integer equality and coerces the right-hand counts for the signed arithmetic.",
+      "hypotheses": "Width, defect count and normalization are encoded throughout by hardinA229585Count. There is no additional premise on the natural shift parameter.",
+      "nonvacuity": "The natural parameter includes zero and all counts are defined for every t, giving an unconditional universal equality over the registered range.",
+      "quantifiers": "The registration asks for every row count n≥9. Substitution n=t+9 is a bijective parametrization by natural numbers t.",
+      "scope_and_credit": "OEIS FORMULA line 241 calls the identity empirical. Archive lines 24–30 supply the range, and fixed upstream result lines 219–222 state precisely the positive identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For t=0 the smallest predecessor is exactly one, incorporating the earliest allowable recurrence instance without truncation.",
+      "clause": "offset-and-integers",
+      "conclusion": "Every term uses a positive row count, and the negative coefficients act through integer arithmetic on the finite counts.",
+      "definitions": "The sequence offset is reflected by the shifted arguments. Natural array cardinalities are used in an integer-valued recurrence equality.",
+      "dependencies": "Natural addition forms the row indices and the left count cast to ℤ fixes the arithmetic and equality type.",
+      "hypotheses": "The source OFFSET is 1,1, and therefore the recurrence requires no terms with zero or negative predecessor indices.",
+      "nonvacuity": "The sequence provides positive-index array counts, and the target asks for the equality starting with the nine-row count.",
+      "quantifiers": "Each natural shift t supplies row count t+9 and predecessor counts t+8 down to t+1, with all indices positive.",
+      "scope_and_credit": "OEIS OFFSET source.html line 184 supplies 1,1. Archive lines 24–30 and 47 justify the starting bound and integer arithmetic.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f64a341b628145c8bf594ed01a9509f4db8f4d51c24b4df32de28ff07a8e4823",
+  "repository": "lean4human/L4H-20261210-123400-436E-hardin-a229585-width-seven-recurrence",
+  "reviewer_operation": "site-review-JjACZyofHXZTIgcCf36CTkXjTiT7ZHCvM__H9w7fgug",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS entry provides array shape, alphabet, edge families, exact defect count and row-major colour introduction in NAME, OFFSET 1,1, and one empirical recurrence in FORMULA. The fixed archive registers the range from nine and gives the precise adjacency and normalization conventions. All of these, the positive predecessor indices and integer arithmetic, and all eight signed terms are accounted for in the frozen manuscript and Lean target. A229586 and the additional research questions in the fixed archive have distinct scopes. The AUTHOR date establishes the entry date, while the empirical formula date and worldwide priority remain unverified. The later formal proof is credited to the fixed TrureTuring declaration.",
+  "source_digest": "6ba97346036895c7ff870a8c710f70d7add24034437112e4b3d709ae58492966",
+  "target_id": "proposition"
+}

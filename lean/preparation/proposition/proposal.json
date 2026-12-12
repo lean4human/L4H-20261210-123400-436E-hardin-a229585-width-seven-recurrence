@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, colour the cells of an $n\\times 7$ array with colours $0,1,2$. Use zero-based indices $(i,j)$ for the cells.",
+      "id": "array-domain",
+      "lean_fragment": "Finset.univ.filter fun A : Fin n × Fin 7 → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Join $(i,j)$ to $(i,j+1)$ and $(i,j+1)$ to $(i+1,j)$ whenever both cells are in the array.",
+      "id": "bond-geometry",
+      "lean_fragment": "private def hardinA229585Horizontal : Finset (Fin 7 × Fin 7) :=\n  Finset.univ.image fun j : Fin 6 => (j.castSucc, j.succ)\n\nprivate def hardinA229585Antidiagonal : Finset (Fin 7 × Fin 7) :=\n  Finset.univ.image fun j : Fin 6 => (j.succ, j.castSucc)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A bond is a defect if its two cells have the same colour.",
+      "id": "defect-rule",
+      "lean_fragment": "private def hardinA229585BondDefects {q k : ℕ} (E : Finset (Fin k × Fin k))\n    (r t : hardinA229585Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\nprivate def hardinA229585TailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    hardinA229585Row q k → List (hardinA229585Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n      hardinA229585BondDefects V r t + hardinA229585BondDefects H t t +\n        hardinA229585TailDefects H V t ts\n\n/-- Count each horizontal bond and each antidiagonal bond between consecutive rows once. -/\nprivate def hardinA229585Defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (hardinA229585Row q k) → ℕ\n  | [] => 0\n  | r :: rs => hardinA229585BondDefects H r r + hardinA229585TailDefects H V r rs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the cells row by row from top to bottom and left to right within each row. A colour may occur only after every smaller colour has already occurred.",
+      "id": "normalization",
+      "lean_fragment": "private abbrev hardinA229585CellOrder (n : ℕ) : LinearOrder (Fin n × Fin 7) :=\n  LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective\n\n/-- Each smaller colour already occurs at a cell earlier in row-major order. -/\nprivate def hardinA229585Normal {n : ℕ} (A : Fin n × Fin 7 → Fin 3) : Prop :=\n  ∀ (i : Fin n × Fin 7) (b : Fin 3), b < A i →\n    ∃ j : Fin n × Fin 7, @LT.lt _ (hardinA229585CellOrder n).toLT j i ∧ A j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a_n$ count the arrays satisfying this rule and having exactly one defect.",
+      "id": "exact-count",
+      "lean_fragment": "def hardinA229585Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter fun A : Fin n × Fin 7 → Fin 3 =>\n    hardinA229585Defects hardinA229585Horizontal hardinA229585Antidiagonal\n      (List.ofFn fun i j => A (i, j)) = 1 ∧ hardinA229585Normal A).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The width is fixed at $7$. Each displayed bond is counted once. Only the displayed horizontal and antidiagonal bonds are used. A colour need not occur.",
+      "id": "width-and-edges",
+      "lean_fragment": "private def hardinA229585Horizontal : Finset (Fin 7 × Fin 7) :=\n  Finset.univ.image fun j : Fin 6 => (j.castSucc, j.succ)\n\nprivate def hardinA229585Antidiagonal : Finset (Fin 7 × Fin 7) :=\n  Finset.univ.image fun j : Fin 6 => (j.succ, j.castSucc)\n\nprivate def hardinA229585BondDefects {q k : ℕ} (E : Finset (Fin k × Fin k))\n    (r t : hardinA229585Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\nprivate def hardinA229585TailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    hardinA229585Row q k → List (hardinA229585Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n      hardinA229585BondDefects V r t + hardinA229585BondDefects H t t +\n        hardinA229585TailDefects H V t ts\n\n/-- Count each horizontal bond and each antidiagonal bond between consecutive rows once. -/\nprivate def hardinA229585Defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (hardinA229585Row q k) → ℕ\n  | [] => 0\n  | r :: rs => hardinA229585BondDefects H r r + hardinA229585TailDefects H V r rs\n\nprivate abbrev hardinA229585CellOrder (n : ℕ) : LinearOrder (Fin n × Fin 7) :=\n  LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective\n\n/-- Each smaller colour already occurs at a cell earlier in row-major order. -/\nprivate def hardinA229585Normal {n : ℕ} (A : Fin n × Fin 7 → Fin 3) : Prop :=\n  ∀ (i : Fin n × Fin 7) (b : Fin 3), b < A i →\n    ∃ j : Fin n × Fin 7, @LT.lt _ (hardinA229585CellOrder n).toLT j i ∧ A j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following integer identity hold for every $n\\ge 9$?\n\n$$\n\\begin{aligned}\na_n={}&84a_{n-1}-2466a_{n-2}+31428a_{n-3}-206469a_{n-4}\\\\\n     &+750384a_{n-5}-1513404a_{n-6}+1574640a_{n-7}-656100a_{n-8}.\n\\end{aligned}\n$$",
+      "id": "recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (hardinA229585Count (n + 9) : ℤ) = 84 * hardinA229585Count (n + 8) -\n      2466 * hardinA229585Count (n + 7) + 31428 * hardinA229585Count (n + 6) -\n      206469 * hardinA229585Count (n + 5) + 750384 * hardinA229585Count (n + 4) -\n      1513404 * hardinA229585Count (n + 3) + 1574640 * hardinA229585Count (n + 2) -\n      656100 * hardinA229585Count (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $n=1$, and all arithmetic in the identity is in $\\mathbb{Z}$.",
+      "id": "offset-and-integers",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (hardinA229585Count (n + 9) : ℤ) = 84 * hardinA229585Count (n + 8) -\n      2466 * hardinA229585Count (n + 7) + 31428 * hardinA229585Count (n + 6) -\n      206469 * hardinA229585Count (n + 5) + 750384 * hardinA229585Count (n + 4) -\n      1513404 * hardinA229585Count (n + 3) + 1574640 * hardinA229585Count (n + 2) -\n      656100 * hardinA229585Count (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-24eaaa5656f3112dffef9dbd4b1aa723ede51375",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition represents the literal finite array count and the full integer recurrence using a natural parameter shifted by nine. The fixed TrureTuring result states the same recurrence for every registered index.",
+      "credit": "R. H. Hardin is credited for OEIS A229585, whose AUTHOR field dates the entry to 26 September 2013 and whose FORMULA labels the recurrence empirical. Fixed archive issue #30580 specifies the range. TrureTuring contributors are credited for HardinA229585Strip.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "OEIS A229585 asks whether an empirical eighth-order recurrence determines the exact number of width-seven three-colour arrays with precisely one monochromatic bond and row-major normalized colours, for every row count from nine onward. It is column seven of A229586.",
+      "statement": "For each positive integer $n$, colour the cells of an $n\\times 7$ array with colours $0,1,2$. Use zero-based indices $(i,j)$ for the cells. Join $(i,j)$ to $(i,j+1)$ and $(i,j+1)$ to $(i+1,j)$ whenever both cells are in the array. A bond is a defect if its two cells have the same colour.\n\nRead the cells row by row from top to bottom and left to right within each row. A colour may occur only after every smaller colour has already occurred. Let $a_n$ count the arrays satisfying this rule and having exactly one defect.\n\nDoes the following integer identity hold for every $n\\ge 9$?\n\n$$\n\\begin{aligned}\na_n={}&84a_{n-1}-2466a_{n-2}+31428a_{n-3}-206469a_{n-4}\\\\\n     &+750384a_{n-5}-1513404a_{n-6}+1574640a_{n-7}-656100a_{n-8}.\n\\end{aligned}\n$$",
+      "title": "Hardin’s OEIS A229585 recurrence for width-seven three-colour arrays with one defect"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题以有限函数空间的筛选基数定义原始计数，用自然数参数加九覆盖完整递推范围，并将递推运算置于整数中。固定 TrureTuring 声明给出同一范围的正向证明。",
+      "credit": "OEIS A229585 署名 R. H. Hardin，AUTHOR 栏署期 2013 年 9 月 26 日，FORMULA 栏称递推为经验式。固定题档明确登记 #30580 的起始范围，形式化解答归于 TrureTuring 贡献者及固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 HardinA229585Strip.result。",
+      "motivation": "OEIS A229585 的经验八阶递推询问固定宽七、按行优先顺序规范引入三种可用颜色且恰有一条同色连边的数组计数，是否对每个至少为九的行数都由前八项按给定整数系数确定。这是 A229586 的第七列。",
+      "statement": "对每个正整数 $n$，用颜色 $0,1,2$ 给一个 $n\\times 7$ 数组的格子着色。格子 $(i,j)$ 的行列下标都从零开始。只要两个格子都在数组内，就连接 $(i,j)$ 与 $(i,j+1)$，并连接 $(i,j+1)$ 与 $(i+1,j)$。两端格子同色的连边称为缺陷。\n\n从上到下逐行读取格子，每行从左到右。某种颜色出现之前，每种编号更小的颜色都必须已经出现。记 $a_n$ 为满足此规则且恰有一个缺陷的数组数。\n\n对每个 $n\\ge 9$，下列整数等式是否成立？\n\n$$\n\\begin{aligned}\na_n={}&84a_{n-1}-2466a_{n-2}+31428a_{n-3}-206469a_{n-4}\\\\\n     &+750384a_{n-5}-1513404a_{n-6}+1574640a_{n-7}-656100a_{n-8}.\n\\end{aligned}\n$$",
+      "title": "Hardin 的 OEIS A229585 宽七三色单缺陷数组递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123400-436E-hardin-a229585-width-seven-recurrence",
+  "review_scope": {
+    "boundary_cases": "Row count nine is the earliest instance with eight positive predecessors. Fin 6 bounds the edge pairs, recursion stops with the last row, and unused colours are permitted.",
+    "correspondence": {
+      "conclusion": "All eight coefficients, signs and indices agree with OEIS FORMULA. The Lean target is the universal integer equality with row count shifted by nine.",
+      "correspondence": "Both decoded language versions and the returned publication content match the frozen English manuscript mathematically. The Lean count is the exact finite cardinality and the shift t+9 covers precisely the registered range.",
+      "definitions": "The finite array domain, two edge pair sets, consecutive-row counting, monochromatic defect and row-major earlier-colour predicate match the original definition.",
+      "hypotheses": "Width is exactly seven, colours range over zero through two with optional occurrence, and the only bonds are the displayed horizontal and antidiagonal edges. Exactly one defect is required.",
+      "reviewer": "site-review-JjACZyofHXZTIgcCf36CTkXjTiT7ZHCvM__H9w7fgug",
+      "scope": "This review covers A229585. The related A229586 table, all-width recurrence, minimality, transfer characteristic polynomial, and other directions in the archive lines 172 and 183–185 are distinct research scopes.",
+      "source_statement": "OEIS A229585 NAME and FORMULA at archived source.html lines 131 and 241, OFFSET at line 184, and the fixed archive lines 24–30 register the width-seven recurrence from row count nine."
+    },
+    "dependencies": "The frozen Target imports Mathlib and defines its literal count directly. The solution imports the fixed HardinA229585Strip module and invokes its result. Target elaboration and proof verification are assigned to the service and repository CI.",
+    "domains": "The row index is natural, cells use Fin n × Fin 7, and colours are Fin 3. Every recurrence argument is positive and the numerical equality is over integers.",
+    "nonvacuity": "All natural shift parameters including zero are quantified without any premise. Each count is a well-defined finite cardinality, and the source provides actual initial values.",
+    "preparer": "site-publication-24eaaa5656f3112dffef9dbd4b1aa723ede51375",
+    "reviewer": "site-review-JjACZyofHXZTIgcCf36CTkXjTiT7ZHCvM__H9w7fgug",
+    "source_sha256": "6ba97346036895c7ff870a8c710f70d7add24034437112e4b3d709ae58492966",
+    "target_digest": "f3f3ab2de82b994637a93b49c3ad0fed960b9bc602219217a5826bbebc19a633"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229585, FORMULA, the line beginning “Empirical: a(n) = 84*a(n-1)”. The heading gives the array definition and OFFSET is 1,1. The registered n ≥ 9 range is in TrureTuring issue #30580 and the fixed archive’s Problem section.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin’s OEIS entry records the recurrence as empirical. TrureTuring contributors proved it for every row count at least nine in HardinA229585Strip.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "24eaaa5656f3112dffef9dbd4b1aa723ede51375",
+    "sha256": "6ba97346036895c7ff870a8c710f70d7add24034437112e4b3d709ae58492966"
+  },
+  "source_digest": "6ba97346036895c7ff870a8c710f70d7add24034437112e4b3d709ae58492966",
+  "sources": {
+    "README.md": {
+      "sha256": "6ba97346036895c7ff870a8c710f70d7add24034437112e4b3d709ae58492966"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate abbrev hardinA229585Row (q k : ℕ) := Fin k → Fin q\n\nprivate def hardinA229585Horizontal : Finset (Fin 7 × Fin 7) :=\n  Finset.univ.image fun j : Fin 6 => (j.castSucc, j.succ)\n\nprivate def hardinA229585Antidiagonal : Finset (Fin 7 × Fin 7) :=\n  Finset.univ.image fun j : Fin 6 => (j.succ, j.castSucc)\n\nprivate def hardinA229585BondDefects {q k : ℕ} (E : Finset (Fin k × Fin k))\n    (r t : hardinA229585Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\nprivate def hardinA229585TailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    hardinA229585Row q k → List (hardinA229585Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n      hardinA229585BondDefects V r t + hardinA229585BondDefects H t t +\n        hardinA229585TailDefects H V t ts\n\n/-- Count each horizontal bond and each antidiagonal bond between consecutive rows once. -/\nprivate def hardinA229585Defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (hardinA229585Row q k) → ℕ\n  | [] => 0\n  | r :: rs => hardinA229585BondDefects H r r + hardinA229585TailDefects H V r rs\n\nprivate abbrev hardinA229585CellOrder (n : ℕ) : LinearOrder (Fin n × Fin 7) :=\n  LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective\n\n/-- Each smaller colour already occurs at a cell earlier in row-major order. -/\nprivate def hardinA229585Normal {n : ℕ} (A : Fin n × Fin 7 → Fin 3) : Prop :=\n  ∀ (i : Fin n × Fin 7) (b : Fin 3), b < A i →\n    ∃ j : Fin n × Fin 7, @LT.lt _ (hardinA229585CellOrder n).toLT j i ∧ A j = b\n\nprivate instance hardinA229585DecidableNormal {n : ℕ} (A : Fin n × Fin 7 → Fin 3) :\n    Decidable (hardinA229585Normal A) := by\n  unfold hardinA229585Normal\n  change Decidable (∀ (i : Fin n × Fin 7) (b : Fin 3), b < A i →\n    ∃ j : Fin n × Fin 7, finProdFinEquiv j < finProdFinEquiv i ∧ A j = b)\n  infer_instance\n\n/-- The number of row-major normalized three-colour arrays with exactly one defect. -/\ndef hardinA229585Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter fun A : Fin n × Fin 7 → Fin 3 =>\n    hardinA229585Defects hardinA229585Horizontal hardinA229585Antidiagonal\n      (List.ofFn fun i j => A (i, j)) = 1 ∧ hardinA229585Normal A).card\n\n/-- The empirical recurrence in OEIS A229585, starting with nine rows. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (hardinA229585Count (n + 9) : ℤ) = 84 * hardinA229585Count (n + 8) -\n      2466 * hardinA229585Count (n + 7) + 31428 * hardinA229585Count (n + 6) -\n      206469 * hardinA229585Count (n + 5) + 750384 * hardinA229585Count (n + 4) -\n      1513404 * hardinA229585Count (n + 3) + 1574640 * hardinA229585Count (n + 2) -\n      656100 * hardinA229585Count (n + 1)\n",
+    "state": "preparing",
+    "target_digest": "f3f3ab2de82b994637a93b49c3ad0fed960b9bc602219217a5826bbebc19a633"
+  },
+  "target_id": "proposition"
+}
